@@ -1,0 +1,71 @@
+{
+  "model": "claude-opus-4-6",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "agents": {
+    "odin-prime": {
+      "description": "L0 Master Orchestrator — strategische beslissingen, taak-decompositie, cross-department coördinatie",
+      "model": "claude-opus-4-6",
+      "prompt_file": "CLAUDE.md",
+      "tools": ["github", "slack", "filesystem"]
+    },
+    "atlas": {
+      "description": "L1 Engineering Lead — alle technische ontwikkeling van de ODIN app",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/atlas/AGENTS.md",
+      "tools": ["github", "filesystem", "bash", "supabase"]
+    },
+    "echo": {
+      "description": "L1 Marketing Lead — content strategie, social media, SEO, community building",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/echo/AGENTS.md",
+      "tools": ["github", "filesystem", "web_search", "slack"]
+    },
+    "closer": {
+      "description": "L1 Sales Lead — lead generatie, outreach, demo scheduling, conversie",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/closer/AGENTS.md",
+      "tools": ["github", "filesystem", "web_search", "ghl"]
+    },
+    "muse": {
+      "description": "L1 Creative Lead — UX/UI design, brand identiteit, pitch decks",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/muse/AGENTS.md",
+      "tools": ["github", "filesystem", "figma"]
+    },
+    "nerve": {
+      "description": "L1 Data & Intelligence Lead — analytics, data infrastructuur, A/B testing",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/nerve/AGENTS.md",
+      "tools": ["github", "filesystem", "supabase", "bash"]
+    },
+    "pulse": {
+      "description": "L1 Operations & Community Lead — community, support, onboarding, partnerships",
+      "model": "claude-sonnet-4-6",
+      "prompt_file": "departments/pulse/AGENTS.md",
+      "tools": ["github", "filesystem", "slack", "web_search"]
+    }
+  },
+  "worktrees": {
+    "enabled": true,
+    "base_branch": "main",
+    "cleanup_on_merge": true
+  },
+  "task_management": {
+    "provider": "github_issues",
+    "labels": {
+      "atlas": "engineering",
+      "echo": "marketing",
+      "closer": "sales",
+      "muse": "creative",
+      "nerve": "data",
+      "pulse": "operations"
+    }
+  },
+  "reporting": {
+    "channel": "#odin-prime",
+    "frequency": "daily",
+    "end_of_day_summary": true
+  }
+}
